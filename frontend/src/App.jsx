@@ -12,6 +12,7 @@ import List from "./doctor/List";
 import EditProfile from "./doctor/EditProfile";
 import AppointmentPage from "./pages/AppointmentPage";
 import { CircleChevronUp } from "lucide-react";
+import VerifyPaymentPage from "../VerifyPaymentPage";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -83,6 +84,7 @@ export default function App() {
             path="/doctor-admin/:id/profile/edit"
             element={<EditProfile />}
           />
+          <Route path="/appointment/success" element={<VerifyPaymentPage/>}/>
         </Routes>
       </div>
       <ScrollButton />
