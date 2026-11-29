@@ -51,37 +51,41 @@ const ScrollButton = () => {
   );
 };
 
-useEffect(() => {
-  document.body.style.overflowX = "hidden";
-  document.documentElement.style.overflowX = "hidden";
-  return () => {
-    document.body.style.overflowX = "auto";
-    document.documentElement.style.overflowX = "auto";
-  };
-}, []);
-
 export default function App() {
+  //to lock horizontal overflow for all pages
+  useEffect(() => {
+    document.body.style.overflowX = "hidden";
+    document.documentElement.style.overflowX = "hidden";
+    return () => {
+      document.body.style.overflowX = "auto";
+      document.documentElement.style.overflowX = "auto";
+    };
+  }, []);
   return (
-    <div>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/doctors" element={<Doctors />} />
-        <Route path="/doctors/:id" element={<DoctorDetails />} />
-        <Route path="/services" element={<Service />} />
-        <Route path="/services/:id" element={<ServiceDetails />} />
+    <>
+      <ScrollToTop />
+      <div className="overflow-x-hidden bg-white text-gray-900">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/doctors" element={<Doctors />} />
+          <Route path="/doctors/:id" element={<DoctorDetails />} />
+          <Route path="/services" element={<Service />} />
+          <Route path="/services/:id" element={<ServiceDetails />} />
 
-        <Route path="/appointments" element={<AppointmentPage />} />
-        <Route path="/contact" element={<Contact />} />
+          <Route path="/appointments" element={<AppointmentPage />} />
+          <Route path="/contact" element={<Contact />} />
 
-        {/**Doctor */}
-        <Route path="/doctor-admin/login" element={<Login />} />
-        <Route path="/doctor-admin/:id" element={<DHome />} />
-        <Route path="/doctor-admin/:id/appointments" element={<List />} />
-        <Route
-          path="/doctor-admin/:id/profile/edit"
-          element={<EditProfile />}
-        />
-      </Routes>
-    </div>
+          {/* Doctor */}
+          <Route path="/doctor-admin/login" element={<Login />} />
+          <Route path="/doctor-admin/:id" element={<DHome />} />
+          <Route path="/doctor-admin/:id/appointments" element={<List />} />
+          <Route
+            path="/doctor-admin/:id/profile/edit"
+            element={<EditProfile />}
+          />
+        </Routes>
+      </div>
+      <ScrollButton />
+    </>
   );
 }
