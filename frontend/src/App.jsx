@@ -85,6 +85,7 @@ export default function App() {
             element={<EditProfile />}
           />
           <Route path="/appointment/success" element={<VerifyPaymentPage/>}/>
+          <Route path="/appointment/cancel" element={<VerifyPaymentPage/>}/>
         </Routes>
       </div>
       <ScrollButton />
