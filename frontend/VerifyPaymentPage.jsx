@@ -1,26 +1,72 @@
-import React, { useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom';
+import axios from "axios";
+import React, { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const API_BASE = "http://localhost:4000";
 
 const VerifyPaymentPage = () => {
-  const location=useLocation()
-  const navigate =useNavigate()
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  useEffect(()=>{
-    let cancelled=false;
-    const verifyPayment=async()=>{
-      const params = new URLSearchParams(location.search || '')
-      const sessionId=params.get('session_id')
+  useEffect(() => {
+    let cancelled = false;
 
-      if(location.pathname === '/appointment/cancel'){
-        if (!cancelled)
+    const verifyPayment = async () => {
+      const params = new URLSearchParams(location.search || "");
+      const sessionId = params.get("session_id");
+
+      // Handle cancelled payment
+      if (location.pathname === "/appointment/cancel") {
+        navigate("/appointments?payment_status=Cancelled", {
+          replace: true,
+        });
+        return;
       }
-    }
-  })
-  return (
-    <div>VerifyPaymentPage</div>
-  )
-}
 
-export default VerifyPaymentPage
+      // Handle missing session ID
+      if (!sessionId) {
+        navigate("/appointments?payment_status=Failed", {
+          replace: true,
+        });
+        return;
+      }
+
+      try {
+        const res = await axios.get(`${API_BASE}/api/appointments/confirm`, {
+          params: { session_id: sessionId },
+          timeout: 15000,
+        });
+
+        if (cancelled) return;
+
+        if (res?.data?.success) {
+          navigate("/appointments?payment_status=Paid", {
+            replace: true,
+          });
+        } else {
+          navigate("/appointments?payment_status=Failed", {
+            replace: true,
+          });
+        }
+      } catch (error) {
+        console.error("Payment verification failed:", error);
+
+        if (!cancelled) {
+          navigate("/appointments?payment_status=Failed", {
+            replace: true,
+          });
+        }
+      }
+    };
+
+    verifyPayment();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [location, navigate]);
+
+  return null;
+};
+
+export default VerifyPaymentPage;
