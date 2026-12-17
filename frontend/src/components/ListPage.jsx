@@ -129,36 +129,24 @@ function normalizeAppointment(a) {
 
 //for status Badge a small function
 function StatusBadge({ status }) {
-  const base = listPageStyles.statusBadgeBase;
+  const base = s.statusBadgeBase;
   if (status === "complete")
     return (
-      <span className={`${base} ${listPageStyles.statusBadgeComplete}`}>
-        Completed
-      </span>
+      <span className={`${base} ${s.statusBadgeComplete}`}>Completed</span>
     );
   if (status === "cancelled")
     return (
-      <span className={`${base} ${listPageStyles.statusBadgeCancelled}`}>
-        Cancelled
-      </span>
+      <span className={`${base} ${s.statusBadgeCancelled}`}>Cancelled</span>
     );
   if (status === "confirmed")
     return (
-      <span className={`${base} ${listPageStyles.statusBadgeConfirmed}`}>
-        Confirmed
-      </span>
+      <span className={`${base} ${s.statusBadgeConfirmed}`}>Confirmed</span>
     );
   if (status === "rescheduled")
     return (
-      <span className={`${base} ${listPageStyles.statusBadgeRescheduled}`}>
-        Rescheduled
-      </span>
+      <span className={`${base} ${s.statusBadgeRescheduled}`}>Rescheduled</span>
     );
-  return (
-    <span className={`${base} ${listPageStyles.statusBadgePending}`}>
-      Pending
-    </span>
-  );
+  return <span className={`${base} ${s.statusBadgePending}`}>Pending</span>;
 }
 
 function StatusSelect({ appointment, onChange }) {
@@ -170,10 +158,8 @@ function StatusSelect({ appointment, onChange }) {
       <select
         value={appointment.status}
         onChange={(e) => onChange(e.target.value)}
-        className={`${listPageStyles.statusSelect} ${
-          terminal
-            ? listPageStyles.statusSelectDisabled
-            : listPageStyles.statusSelectEnabled
+        className={`${s.statusSelect} ${
+          terminal ? s.statusSelectDisabled : s.statusSelectEnabled
         }`}
         title="After reschedule you can mark Completed or Cancelled">
         <option value="rescheduled" disabled>
@@ -197,10 +183,8 @@ function StatusSelect({ appointment, onChange }) {
       value={appointment.status}
       onChange={(e) => onChange(e.target.value)}
       disabled={terminal}
-      className={`${listPageStyles.statusSelect} ${
-        terminal
-          ? listPageStyles.statusSelectDisabled
-          : listPageStyles.statusSelectEnabled
+      className={`${s.statusSelect} ${
+        terminal ? s.statusSelectDisabled : s.statusSelectEnabled
       }`}
       title={terminal ? "Status cannot be changed" : "Change status"}>
       {options.map((opt) => (
@@ -262,34 +246,32 @@ function RescheduleButton({ appointment, onReschedule }) {
             title={
               terminal ? "Cannot reschedule completed/cancelled" : "Reschedule"
             }
-            className={`${listPageStyles.rescheduleButton} ${
-              terminal
-                ? listPageStyles.rescheduleButtonDisabled
-                : listPageStyles.rescheduleButtonEnabled
+            className={`${s.rescheduleButton} ${
+              terminal ? s.rescheduleButtonDisabled : s.rescheduleButtonEnabled
             }`}>
             Reschedule
           </button>
         </div>
       ) : (
-        <div className={listPageStyles.rescheduleForm}>
+        <div className={s.rescheduleForm}>
           <input
             type="date"
             value={date}
             min={minDate}
             onChange={(e) => setDate(e.target.value)}
-            className={listPageStyles.dateInput}
+            className={s.dateInput}
           />
           <input
             type="time"
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            className={listPageStyles.timeInput}
+            className={s.timeInput}
           />
-          <div className={listPageStyles.rescheduleButtons}>
-            <button onClick={save} className={listPageStyles.saveButton}>
+          <div className={s.rescheduleButtons}>
+            <button onClick={save} className={s.saveButton}>
               Save
             </button>
-            <button onClick={cancel} className={listPageStyles.cancelButton}>
+            <button onClick={cancel} className={s.cancelButton}>
               Cancel
             </button>
           </div>
@@ -539,16 +521,14 @@ const ListPage = () => {
                   </div>
                 </header>
 
-                <div className={listPageStyles.dateTimeSection}>
-                  <div className={listPageStyles.dateTimeContainer}>
-                    <Calendar className={listPageStyles.calendarIcon} />
-                    <span className={listPageStyles.dateText}>
-                      {formatDate(a.date)}
-                    </span>
+                <div className={s.dateTimeSection}>
+                  <div className={s.dateTimeContainer}>
+                    <Calendar className={s.calendarIcon} />
+                    <span className={s.dateText}>{formatDate(a.date)}</span>
                     <span className=" sm:inline">:</span>
                     <span>{formatTimeAMPM(a.time)}</span>
                   </div>
-                  <div className={listPageStyles.feeText}>₹{a.fee}</div>
+                  <div className={s.feeText}>₹{a.fee}</div>
                 </div>
                 <div className={s.contactStatusSection}>
                   <div className={s.phoneContainer}>
