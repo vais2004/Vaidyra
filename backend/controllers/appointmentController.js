@@ -37,17 +37,15 @@ const buildFrontendBase = (req) => {
 //this function will get the user from clerk and return the user details
 function resolveClerkUserId(req) {
   try {
-    const auth = req.auth || {};
-    const fromReq =
-      auth?.userId || auth?.user._id || auth?.user?.id || req.user?.id || null;
-    if (fromReq) return fromReq;
-    try {
-      const serverAuth = getAuth ? getAuth(req) : null;
-      return serverAuth?.userId || null;
-    } catch (error) {
-      return null;
-    }
+    const auth = getAuth(req);
+
+    const clerkUserId = auth?.userId || req.auth?.userId || null;
+
+    console.log("Clerk User ID:", clerkUserId);
+
+    return clerkUserId;
   } catch (error) {
+    console.error("Clerk authentication error:", error);
     return null;
   }
 }
