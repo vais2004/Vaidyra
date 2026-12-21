@@ -20,18 +20,8 @@ appointmentRouter.get("/confirm", confirmPayment);
 appointmentRouter.get("/stats/summary", getStats);
 
 //authentic routes
-appointmentRouter.post(
-  "/",
-  clerkMiddleware(),
-  requireAuth(),
-  createAppointment,
-);
-appointmentRouter.get(
-  "/me",
-  clerkMiddleware(),
-  requireAuth(),
-  getAppointmentsByPatient,
-);
+appointmentRouter.post("/", requireAuth(), createAppointment);
+appointmentRouter.get("/me", requireAuth(), getAppointmentsByPatient);
 
 appointmentRouter.get("/doctor/:doctorId", getAppointmentsByDoctor);
 
