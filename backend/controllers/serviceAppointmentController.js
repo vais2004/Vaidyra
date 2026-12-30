@@ -658,31 +658,42 @@ export const getServiceAppointmentStats = async (req, res) => {
 };
 
 //to get appointment for the patient
+
 export const getServiceAppointmentByPatient = async (req, res) => {
   try {
-    const clerkUserId = resolveClerkUserId(req);
-    const { createdBy, mobile } = req.query;
-    const resolvedCreatedBy = createdBy || clerkUserId || null;
+    const auth = getAuth(req);
+    const clerkUserId = auth?.userId;
 
-    if (!resolvedCreatedBy && !mobile)
-      return res.json({
-        success: true,
-        data: [],
+    console.log("Logged-in Clerk User ID:", clerkUserId);
+
+    if (!clerkUserId) {
+      return res.status(401).json({
+        success: false,
+        message: "User authentication failed",
       });
-    const filter = {};
-    if (resolvedCreatedBy) filter.createdBy = resolvedCreatedBy;
-    if (mobile) filter.mobile = mobile;
+    }
 
-    const list = (await ServiceAppointment.find(filter))
+    const list = await ServiceAppointment.find({
+      createdBy: clerkUserId,
+    })
+      .populate("serviceId", "name imageUrl")
       .sort({ createdAt: -1 })
       .lean();
-    return res.json({
+
+    console.log("Service appointments found:", list.length);
+    console.log("Service appointments:", list);
+
+    return res.status(200).json({
       success: true,
-      data: list,
+      appointments: list,
     });
   } catch (err) {
-    console.error("getServiceAppointmentByPatient unexpected:", err);
-    return res.status(500).json({ success: false, message: "Server error" });
+    console.error("getServiceAppointmentByPatient error:", err);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
   }
 };
 
